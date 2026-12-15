@@ -2,7 +2,7 @@
 
 One or two sentences: what this style feels like and which videos it's for.
 
-**Script:** which script applies it (`studio_pass.py`, `crt_pass.py`, or your own) and with which flags.
+**Script:** which script applies it (`editorial_pass.py`, `vintage_news_pass.py`, or your own) and with which flags.
 
 ## Frame
 - Shot size, zooms, framing.

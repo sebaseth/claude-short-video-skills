@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Turn an .srt into a styled .ass for burning into a 1080x1920 short.
 
-Defaults match the Studio style: small, normal subtitles just under the chin
+Defaults match the Modern Editorial style: small, normal subtitles just under the chin
 (y = 72% of the frame), at most two short lines, never edge to edge.
 
 Usage:

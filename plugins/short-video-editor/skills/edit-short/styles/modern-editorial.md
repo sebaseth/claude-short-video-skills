@@ -3,7 +3,7 @@
 Clean and modern. The speaker in their own space, a quiet brand on top, and the
 footage doing the work. For talks, takes and explainers.
 
-**Script:** `scripts/studio_pass.py` (add `--light` on macOS). Subtitles: `scripts/make_subs.py`.
+**Script:** `scripts/editorial_pass.py` (add `--light` on macOS). Subtitles: `scripts/make_subs.py`.
 
 ## Frame
 - **Full shot** with chest visible, plus hard 150% zoom cuts on alternating sentences. No small window, no giant face the whole time.

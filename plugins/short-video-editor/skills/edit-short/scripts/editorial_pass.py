@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Studio look: soft light on the speaker, the room still visible, a brand bar on top,
+"""Modern Editorial look: soft light on the speaker, the room still visible, a brand bar on top,
 a headline that comes and goes, and small subtitles under the chin.
 
 With --light (macOS), Apple Vision separates the speaker from the background so the
@@ -7,8 +7,8 @@ background can sit slightly darker and less saturated while the face stays as sh
 Without it, a gentle global grade is applied.
 
 Usage:
-  studio_pass.py cut.mp4 out.mp4 --brand "S E C O N D   B R A I N" --headline "We already live in 1984" --subs subs.ass
-  studio_pass.py cut.mp4 out.mp4 --light --headline-at 0 --headline-at 41.5   # a headline per topic change
+  editorial_pass.py cut.mp4 out.mp4 --brand "S E C O N D   B R A I N" --headline "We already live in 1984" --subs subs.ass
+  editorial_pass.py cut.mp4 out.mp4 --light --headline-at 0 --headline-at 41.5   # a headline per topic change
 """
 import argparse, glob, os, shutil, subprocess, sys, tempfile
 

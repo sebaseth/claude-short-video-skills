@@ -6,10 +6,10 @@ graphics (logo, lower thirds, subtitles) go on top, straight and crisp, as if
 they were broadcast over the picture.
 
 Usage:
-  crt_pass.py cut.mp4 out.mp4
-  crt_pass.py cut.mp4 out.mp4 --subs subs.ass --overlay logo.png --overlay lower3.png@4.0-9.5
-  crt_pass.py cut.mp4 out.mp4 --tv-off --music music.mp3 --music-volume 0.10
-  crt_pass.py cut.mp4 out.mp4 --scanlines      # off by default, see note below
+  vintage_news_pass.py cut.mp4 out.mp4
+  vintage_news_pass.py cut.mp4 out.mp4 --subs subs.ass --overlay logo.png --overlay lower3.png@4.0-9.5
+  vintage_news_pass.py cut.mp4 out.mp4 --tv-off --music music.mp3 --music-volume 0.10
+  vintage_news_pass.py cut.mp4 out.mp4 --scanlines      # off by default, see note below
 
 Scanlines: thin lines flicker on phones and laptops (moire + compression) and a
 rolling tracking bar reads as a glitch, so both are off by default. If you turn

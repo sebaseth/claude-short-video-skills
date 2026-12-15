@@ -4,7 +4,7 @@ The video looks like a broadcast seen on an old tube TV: washed VHS color, a bul
 glass screen, and crisp news graphics on top. For stories about the present that rhyme
 with the past.
 
-**Script:** `scripts/crt_pass.py`. Subtitles: `scripts/make_subs.py`.
+**Script:** `scripts/vintage_news_pass.py`. Subtitles: `scripts/make_subs.py`.
 
 ## The look, in order
 1. **VHS color:** drop to 432x768 and scale back up, split red/blue by 6 px, saturation 1.3, contrast 1.1. Pull red slightly out of shadows and mids (-0.03) so orange sunlight doesn't burn.
