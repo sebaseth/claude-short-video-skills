@@ -35,6 +35,21 @@ Use this when the user picks "my own style", says "make it look like this video"
 - Optional: `yt-dlp` for clips of people being quoted. macOS only: the Swift helpers in `scripts/` (face tracking, person masks) use Apple's Vision framework.
 - One folder per video: `<video>/` with `package/` (deliverables), `inserts/` and the raw file.
 
+## What Claude does alone, and what needs an outside tool
+
+| Task | Who does it | Cost |
+|---|---|---|
+| Transcribing, finding takes, cutting, voice-tight joins | Claude alone, with Whisper and ffmpeg running on the computer | Free |
+| Subtitles in the spoken language, and translated subtitles | Claude alone | Free |
+| Applying the style, graphics, headlines, cards | Claude alone (ffmpeg; Apple Vision on macOS for face tracking and background separation) | Free |
+| Music level, fades, final loudness | Claude alone (`scripts/mix_music.py`) | Free |
+| Quote cards and archive images | Claude alone, searching the web for verified sources and free-license images | Free |
+| Clips of people speaking | Claude alone with `yt-dlp` (asks before downloading) | Free |
+| **Generating original background music** | **Needs a music-generation service** connected to Claude through an API or an MCP tool (for example ElevenLabs Music, Suno, or a tool catalog that includes one) | Paid per track |
+| Using music the creator already has, or a free library track (YouTube Audio Library, Pixabay Music) | The creator downloads it; Claude fits and levels it | Free |
+
+If a step needs a tool that isn't connected, say so before starting and offer the free route.
+
 ## Recording markers
 
 Agree on these with the creator before they record. They make the first cut almost automatic:
@@ -61,21 +76,27 @@ Use the words the creator actually says. Ask them once and write the list in the
    - `cut-no-inserts-no-music.mp4`
    - `music-<name>.mp3`, trimmed to length, with fades. Never mixed into the voice.
    - `subtitles.srt`: at most 2 lines of about 18 characters (34 per block). Never edge to edge: Instagram crops the sides. Names and acronyms corrected. `scripts/make_subs.py` turns it into a styled `.ass` file.
+   - **Any language.** Subtitles go in the language spoken (Whisper detects it; pass the language when it guesses wrong, and check names by ear). If the creator wants another language too, translate the `.srt` keeping the same timings and line limits, and deliver one file per language (`subtitles-en.srt`, `subtitles-es.srt`). Translate faithfully, without adding ideas. Pick a font that has every character of that language (accents, ñ, non-Latin scripts) and check one frame per language.
    - `map.md`: minute in the raw file, minute in the cut, the sentence, and the suggested insert. Flag doubtful joins with ⚠️.
 4. **Inserts in `inserts/`** (how each one looks is in the style file):
    - **Quotes:** only text verified in the original source. If translated, mark it "(tr.)".
    - **People speaking:** a clip from the official channel (`yt-dlp --download-sections`), trimmed to the sentence, with a lower third. No faces of third parties who aren't the person quoted. Say what you'll download and from where before downloading.
    - **Archive images:** public domain or CC BY (Wikimedia Commons, Wellcome Collection), with the license noted.
    - Pick 1 to 3 **keywords** per video, always from what the creator said, and list them in `map.md` so they can veto them.
-5. **Preview 10 seconds first, always.** Before rendering the whole video, render about 10 seconds with the style applied: a stretch that has the speaker, at least one insert and a subtitle. Show a few frames (or the clip) and wait for the creator's OK. Only then render everything. A full render takes minutes and a wrong look is found in seconds; this applies to every video, not only new styles.
-6. **Apply the style to the whole video** with its script and settings (see the style file).
-7. **QA the export before publishing:**
-   - Transcribe the final file end to end.
+5. **Background music.**
+   - **Choose:** ask whether the creator has a track or wants one made. Keep the same mood across a series if they have one.
+   - **Generate (needs a music service, see the table above):** write a short brief: instrumental, no vocals, genre and mood, tempo (around 90–110 BPM for talk), length = video length + 5 s, no sudden drops or builds that compete with the voice. Make 2 options and let the creator pick by listening to the 10-second preview.
+   - **Level by measuring, never by ear alone:** `scripts/mix_music.py` measures voice and music and sets the music 14 LU under the voice (use 16–18 for fast, dense talk), loops or trims it, fades it in and out, and normalizes the mix to -14 LUFS. Deliver the leveled music as its own file too.
+   - Even level the whole video, no ducking, unless the style says otherwise.
+6. **Preview 10 seconds first, always.** Before rendering the whole video, render about 10 seconds with the style applied: a stretch that has the speaker, at least one insert and a subtitle. Show a few frames (or the clip) and wait for the creator's OK. Only then render everything. A full render takes minutes and a wrong look is found in seconds; this applies to every video, not only new styles.
+7. **Apply the style to the whole video** with its script and settings (see the style file).
+8. **QA the export before publishing:**
+   - Transcribe the final file end to end, and check the music never covers a word.
    - Grab a frame every 4 seconds and look at them.
    - Normalize to -14 LUFS (`loudnorm`), copying the video stream without re-encoding.
    - Measure the leading silence of the final file (under 0.15 s) and look at the first frames.
    - Tell the creator what you checked and what you didn't.
-8. **Clips for X (optional):** each clip must start and end an idea, not just a sentence. Rough length: 30 s clips for a 2–3 minute video, 1 minute clips for 4+ minutes. Check each clip by hand.
+9. **Clips for X (optional):** each clip must start and end an idea, not just a sentence. Rough length: 30 s clips for a 2–3 minute video, 1 minute clips for 4+ minutes. Check each clip by hand.
 
 ## Rules
 

@@ -19,6 +19,8 @@ You record yourself talking to camera. Claude does the rest up to publishing:
 
 - picks the good takes from words you say while recording ("keep this", "cut"),
 - cuts on real silences and starts every cut exactly when your voice starts,
+- writes subtitles in whatever language you speak, and translated versions if you want them,
+- adds background music at a measured, comfortable level (and can generate original music if you connect a music-generation service),
 - delivers voice, music, subtitles and inserts as separate files, so you can still adjust in your editor,
 - shows you a 10-second preview with the style applied, and renders the whole video only after you OK it,
 - checks the final export (transcript, frames, loudness, first-frame silence) before you upload.
@@ -31,7 +33,7 @@ It ships with two styles, plus a guided way to build your own:
 | **Vintage News Channel** | A broadcast on an old tube TV: VHS color, bulging glass, crisp news graphics on top |
 | **Your own** | Show Claude 1–3 videos you love; it tests variations on your footage, you pick, and it writes the style down so every next video matches |
 
-Needs `ffmpeg` and Python 3. Transcription with Whisper. Face tracking and background separation use Apple Vision (macOS); the rest runs anywhere.
+Needs `ffmpeg` and Python 3. Everything runs free on your computer except generating original music, which needs a paid music service; the skill says which step needs what. Transcription with Whisper. Face tracking and background separation use Apple Vision (macOS); the rest runs anywhere.
 
 ## License
 
