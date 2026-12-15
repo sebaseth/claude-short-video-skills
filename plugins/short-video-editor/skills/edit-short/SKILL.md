@@ -67,19 +67,20 @@ Use the words the creator actually says. Ask them once and write the list in the
    - **People speaking:** a clip from the official channel (`yt-dlp --download-sections`), trimmed to the sentence, with a lower third. No faces of third parties who aren't the person quoted. Say what you'll download and from where before downloading.
    - **Archive images:** public domain or CC BY (Wikimedia Commons, Wellcome Collection), with the license noted.
    - Pick 1 to 3 **keywords** per video, always from what the creator said, and list them in `map.md` so they can veto them.
-5. **Apply the style** with its script and settings (see the style file).
-6. **QA the export before publishing:**
+5. **Preview 10 seconds first, always.** Before rendering the whole video, render about 10 seconds with the style applied: a stretch that has the speaker, at least one insert and a subtitle. Show a few frames (or the clip) and wait for the creator's OK. Only then render everything. A full render takes minutes and a wrong look is found in seconds; this applies to every video, not only new styles.
+6. **Apply the style to the whole video** with its script and settings (see the style file).
+7. **QA the export before publishing:**
    - Transcribe the final file end to end.
    - Grab a frame every 4 seconds and look at them.
    - Normalize to -14 LUFS (`loudnorm`), copying the video stream without re-encoding.
    - Measure the leading silence of the final file (under 0.15 s) and look at the first frames.
    - Tell the creator what you checked and what you didn't.
-7. **Clips for X (optional):** each clip must start and end an idea, not just a sentence. Rough length: 30 s clips for a 2–3 minute video, 1 minute clips for 4+ minutes. Check each clip by hand.
+8. **Clips for X (optional):** each clip must start and end an idea, not just a sentence. Rough length: 30 s clips for a 2–3 minute video, 1 minute clips for 4+ minutes. Check each clip by hand.
 
 ## Rules
 
 - Good improvisations stay, especially at the end. If two say the same thing, keep the stronger one.
 - Never add ideas to the script. Quotes are always verified.
 - Max length: 3:00 for Instagram. Longer is fine on platforms that allow it.
-- Nothing gets published without the creator's OK.
+- Nothing gets published without the creator's OK, and nothing is rendered in full without an approved 10-second preview.
 - When the creator corrects something twice, write it into their style file so it doesn't happen a third time.

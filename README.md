@@ -20,7 +20,7 @@ You record yourself talking to camera. Claude does the rest up to publishing:
 - picks the good takes from words you say while recording ("keep this", "cut"),
 - cuts on real silences and starts every cut exactly when your voice starts,
 - delivers voice, music, subtitles and inserts as separate files, so you can still adjust in your editor,
-- applies a visual style,
+- shows you a 10-second preview with the style applied, and renders the whole video only after you OK it,
 - checks the final export (transcript, frames, loudness, first-frame silence) before you upload.
 
 It ships with two styles, plus a guided way to build your own:
