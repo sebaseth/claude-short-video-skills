@@ -14,6 +14,13 @@ has a mode:
                 A grey flash when it comes on.
   lower-third   (Vintage News Channel) name bar with a detail line and color stripes, for
                 whoever is on screen in archive footage.
+  words         (all styles) one of the creator's key phrases in big letters, at the moment
+                they say it. The look follows --look: "editorial" = white serif with the
+                keyword in green italic; "news" = black monospace on a yellow box, second
+                line on a magenta box.
+
+Cards can also underline their key line when it's said: "underline": [x, y, width] in the
+card image's own pixels, and "underline_at": the second the phrase is spoken.
 
 Order with the style pass:
   Modern Editorial: run everything AFTER editorial_pass.py, so images stay sharp.
@@ -28,7 +35,8 @@ inserts.json:
     {"mode": "card", "file": "inserts/post.png", "from": 12.0, "to": 17.5},
     {"mode": "tv", "text": "Sam Altman, CEO of OpenAI: \\"AI systems vastly beyond our understanding...\\"",
      "source": "SOURCE: BLOG POST - NOV 30, 2026", "from": 38.4, "to": 43.4},
-    {"mode": "lower-third", "name": "George Orwell - 1949", "detail": "\\"1984\\"", "from": 56.4, "to": 60.0}
+    {"mode": "lower-third", "name": "George Orwell - 1949", "detail": "\\"1984\\"", "from": 56.4, "to": 60.0},
+    {"mode": "words", "text": "They are", "keyword": "serialized", "from": 82.5, "to": 86.5}
   ]
 
 Common fields: from, to (seconds or m:ss in the cut). For clips: clip_from (default 0),
@@ -36,7 +44,7 @@ audio (default true if the clip has sound), voice (speaker's volume 0-1 while it
 default 0 if the clip plays sound, else 1).
 
 Usage:
-  place_inserts.py cut.mp4 inserts.json out.mp4 [--brand "SECOND BRAIN"] [--accent 0x2BD67B]
+  place_inserts.py cut.mp4 inserts.json out.mp4 --look editorial|news [--brand "SECOND BRAIN"] [--accent 0x2BD67B] [--subs subs.ass]
 """
 import argparse, json, os, re, shutil, subprocess, sys, tempfile, textwrap
 
@@ -45,6 +53,8 @@ W, H, FPS = 1080, 1920, 30
 VIDEO_EXT = {".mp4", ".mov", ".m4v", ".webm", ".mkv"}
 MONO = next((f for f in ["/System/Library/Fonts/Menlo.ttc", "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf"]
              if os.path.exists(f)), "")
+SERIF = "/System/Library/Fonts/Supplemental/Times New Roman.ttf"
+SERIF_IT = "/System/Library/Fonts/Supplemental/Times New Roman Italic.ttf"
 # News panel geometry (lower half, leaves the face and the top graphics free)
 TV_X, TV_Y, TV_W, TV_H = 90, 700, 900, 500
 CARD_W, CARD_TOP_MIN, CARD_BOTTOM, CARD_MAX_H = 900, 760, 1640, 1060  # short cards sit low, tall ones rise
@@ -136,11 +146,36 @@ def make_lower_third(it, out, tmp, accent):
     ff("-f", "lavfi", "-i", ",".join(g), "-frames:v", "1", out)
 
 
+def make_words(it, out, tmp, look, accent, serif, serif_it):
+    """Key phrase in big letters, transparent PNG. Text comes only from what the creator said."""
+    lines = [l for l in (it.get("text", ""), it.get("keyword", "")) if l]
+    g = [f"color=black@0:s={W}x{H},format=rgba"]
+    if look == "news":
+        y = 1040
+        for k, (line, bg) in enumerate(zip(lines, ["0xFFE600", "0xFF2BD6"])):
+            f = os.path.join(tmp, f"w{id(it)}{k}.txt"); open(f, "w").write(" " + line.upper() + " ")
+            g.append(f"drawtext=fontfile='{MONO}':textfile='{f}':fontsize=96:fontcolor=black:box=1:boxcolor={bg}:"
+                     f"boxborderw=14:x=(w-tw)/2:y={y}")
+            y += 136
+    else:
+        y = 1120
+        for k, line in enumerate(lines):
+            f = os.path.join(tmp, f"w{id(it)}{k}.txt"); open(f, "w").write(line)
+            key = k == len(lines) - 1 and it.get("keyword")
+            g.append(f"drawtext=fontfile='{serif_it if key else serif}':textfile='{f}':fontsize=110:"
+                     f"fontcolor={accent if key else 'white'}:x=(w-tw)/2:y={y}:shadowcolor=black@0.6:shadowx=0:shadowy=4")
+            y += 124
+    ff("-f", "lavfi", "-i", ",".join(g), "-frames:v", "1", out)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("cut"); ap.add_argument("inserts"); ap.add_argument("output")
     ap.add_argument("--brand", default="", help="brand name shown in the news panel header")
     ap.add_argument("--accent", default="0x2BD67B")
+    ap.add_argument("--look", choices=["editorial", "news"], default="editorial", help="how 'words' inserts look")
+    ap.add_argument("--serif", default=SERIF, help="serif font for editorial words (e.g. IM Fell)")
+    ap.add_argument("--serif-italic", default=SERIF_IT)
     ap.add_argument("--subs", help=".ass subtitles: on top of full-screen images, under cards and panels")
     a = ap.parse_args()
 
@@ -150,8 +185,8 @@ def main():
     items = []
     for n, it in enumerate(json.load(open(a.inserts))):
         mode = it.get("mode", "full")
-        if mode not in ("full", "card", "tv", "lower-third"):
-            sys.exit(f"Unknown mode '{mode}'. Use full, card, tv or lower-third.")
+        if mode not in ("full", "card", "tv", "lower-third", "words"):
+            sys.exit(f"Unknown mode '{mode}'. Use full, card, tv, lower-third or words.")
         if it.get("file"):
             it["file"] = it["file"] if os.path.isabs(it["file"]) else os.path.join(base, it["file"])
             if not os.path.exists(it["file"]):
@@ -170,6 +205,14 @@ def main():
             x["path"] = os.path.join(tmp, f"card{n}.png")
             x["cw"], x["ch"], x["pad"] = make_card(it["file"], x["path"], tmp)
             x["video"] = False
+            if it.get("underline"):
+                iw, ih = size(it["file"])
+                sc = (x["cw"] - 2 * x["pad"]) / iw
+                ux, uy, uw = it["underline"]
+                x["ul"] = (ux * sc, uy * sc, uw * sc, secs(it.get("underline_at", it["from"])))
+        elif mode == "words":
+            x["path"] = os.path.join(tmp, f"words{n}.png"); x["video"] = False
+            make_words(it, x["path"], tmp, a.look, a.accent, a.serif, a.serif_italic)
         elif mode == "tv":
             x["path"] = os.path.join(tmp, f"tv{n}.png"); make_tv(it, x["path"], tmp, a.brand, a.accent); x["video"] = False
         else:
@@ -214,6 +257,12 @@ def main():
             top = max(CARD_TOP_MIN, CARD_BOTTOM - it["ch"]) - 0  # card incl. shadow padding
             y = f"{top}+({H}-{top})*pow(max(0\\,1-(t-{t0:.3f})/0.35)\\,3)"
             fc.append(f"[{last}][i{k}]overlay=x=(W-w)/2:y='{y}':eof_action=pass:{on}[o{k}]")
+            if it.get("ul"):
+                ux, uy, uw, ut = it["ul"]
+                X = int((W - it["cw"]) / 2 + it["pad"] + ux); Y = int(top + it["pad"] + uy)
+                fc.append(f"[o{k}]drawbox=x={X}:y={Y}:w='{uw:.0f}*min(1,max(0,(t-{ut:.3f})/0.35))':h=8:"
+                          f"c={a.accent}@0.95:t=fill:enable='between(t,{ut:.3f},{t1:.3f})'[o{k}u]")
+                last = f"o{k}u"; continue
         else:
             fc.append(f"[{it['idx']}:v]fps={FPS},format=rgba,setpts=PTS-STARTPTS+{t0:.3f}/TB[i{k}]")
             fc.append(f"[{last}][i{k}]overlay=0:0:eof_action=pass:{on}[o{k}]")

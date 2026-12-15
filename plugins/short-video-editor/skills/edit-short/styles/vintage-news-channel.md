@@ -17,7 +17,7 @@ with the past.
 - Optional ending: the TV switches off (`--tv-off`): the picture closes to a line, the line to a dot, the dot fades, with a short electric whine.
 
 ## Inserts
-Placed with `scripts/place_inserts.py`: `full` archive footage before the style pass, `tv` panels (quotes with their source) and `lower-third` name bars after it.
+Placed with `scripts/place_inserts.py`: `full` archive footage before the style pass, `tv` panels (quotes with their source), `lower-third` name bars and `words` key phrases (`--look news`: black monospace on yellow, second line on magenta) after it.
 
 ## Graphics ideas that fit
 - Monospace date stamp top right ("DEC 14 1984"), flipping to today's date with a white flash at the turn.

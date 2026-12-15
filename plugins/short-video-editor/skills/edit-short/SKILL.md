@@ -94,13 +94,15 @@ Use the words the creator actually says. Ask them once and write the list in the
    - `card` (Modern Editorial): a document or screenshot slides up from the bottom with rounded corners and a shadow, the face still visible above.
    - `tv` (Vintage News Channel): a news panel in the lower half with a header, showing a quote typed in monospace with its source, or an image. Grey flash when it comes on.
    - `lower-third` (Vintage News Channel): name bar with a detail line and color stripes, for whoever is on screen in archive footage.
+   - `words` (all styles): one of the creator's key phrases in big letters, at the second they say it. The look follows the style (`--look editorial`: white serif with the keyword in green italic; `--look news`: black monospace on a yellow box, second line on magenta).
+   - Cards can underline their key line in green at the moment it's said (`underline`, `underline_at`).
 
    Order with the style pass: Modern Editorial places everything **after** `editorial_pass.py`, and the subtitles go in this last step (`--subs`), so they stay on top of full-screen images and hide under cards. Full-screen images take a `source` line at the bottom. Vintage News Channel places `full` inserts **before** `vintage_news_pass.py` (archive footage gets the VHS look too) and `tv` / `lower-third` **after** it (graphics stay crisp on top). What goes in each insert:
 
    - **Quotes:** only text verified in the original source. If translated, mark it "(tr.)".
    - **People speaking:** a clip from the official channel (`yt-dlp --download-sections`), trimmed to the sentence, with a lower third. No faces of third parties who aren't the person quoted. Say what you'll download and from where before downloading.
    - **Archive images:** public domain or CC BY (Wikimedia Commons, Wellcome Collection), with the license noted.
-   - Pick 1 to 3 **keywords** per video, always from what the creator said, and list them in `map.md` so they can veto them.
+   - **Key phrases (every style):** pick 1 to 3 per video, always the creator's own words, never a paraphrase: the line that carries the idea, a striking word, or the twist. Show each one exactly when it's said (2–4 s, as `words`), and underline the matching line on a card when there is one. List them in `map.md` with their second so the creator can veto them before the full render; they also show up in the 10-second preview.
 5. **Background music.**
    - **Choose:** ask whether the creator has a track or wants one made. Keep the same mood across a series if they have one.
    - **Generate (needs a music service, see the table above):** write a short brief: instrumental, no vocals, genre and mood, tempo (around 90–110 BPM for talk), length = video length + 5 s, no sudden drops or builds that compete with the voice. Make 2 options and let the creator pick by listening to the 10-second preview.

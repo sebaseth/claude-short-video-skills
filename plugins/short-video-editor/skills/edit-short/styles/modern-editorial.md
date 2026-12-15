@@ -18,10 +18,10 @@ footage doing the work. For talks, takes and explainers.
 - **Two typefaces only:** the sober sans for the brand, a classic serif for headlines and big words.
 - **Headline** (serif 84, white): 4 s at the start and 4 s at each topic change, then it leaves.
 - **Subtitles:** small and normal, just under the chin (y = 72%), at most 2 lines. They stay on top of images too.
-- **Big words** to stress one of the speaker's lines: white serif with the keyword in green italic, above the subtitles.
+- **Big words** to stress one of the speaker's lines: white serif with the keyword in green italic, above the subtitles (`words` insert, `--look editorial`; pass `--serif` to use your own serif, e.g. IM Fell).
 
 ## Inserts
-Placed with `scripts/place_inserts.py` after the style pass, with the subtitles passed there (`--subs`), not to `editorial_pass.py`: `card` for things to read, `full` (with `source`) for things to look at. The green underline under a key phrase and the big serif words are done by hand for now: the script doesn't draw them yet.
+Placed with `scripts/place_inserts.py` after the style pass, with the subtitles passed there (`--subs`), not to `editorial_pass.py`: `card` for things to read, `full` (with `source`) for things to look at.
 - **Things to read** (posts, documents, papers): a card slides up from the bottom with rounded corners and a shadow, face stays visible above, a green underline appears under the key phrase as it's said. High-res captures only.
 - **Things to look at** (photos, paintings, engravings): hard cut to full screen, no zoom. When several things are named in a row, a burst of 3–4 full-screen images. Source line at the bottom ("SOURCE: …").
 - **Full-screen cards** for someone not on camera: name card, or a verbatim quote with a synced underline, attribution and "VERBATIM". Never put someone else's name over the speaker's face.
