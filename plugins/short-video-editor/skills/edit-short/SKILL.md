@@ -1,13 +1,21 @@
 ---
 name: edit-short
-description: Turns a raw talking-head recording into an edit-ready vertical short (Reels, TikTok, Shorts, X). Picks the good takes from spoken markers, cuts on real silences, starts every cut exactly on the voice, delivers voice, music, subtitles and inserts as separate files, applies a visual style (Studio or News/CRT, or your own), and QA-checks the export before you publish. Use when someone says "I recorded the short", "edit my video", "make the first cut", hands over a raw .mov/.mp4 of themselves talking to camera, asks for subtitles or inserts for a short, or says "check it before I upload".
+description: Turns a raw talking-head recording into an edit-ready vertical short (Reels, TikTok, Shorts, X). Picks the good takes from spoken markers, cuts on real silences, starts every cut exactly on the voice, delivers voice, music, subtitles and inserts as separate files, applies a visual style (Modern Editorial, Vintage News Channel, or your own), and QA-checks the export before you publish. Use when someone says "I recorded the short", "edit my video", "make the first cut", hands over a raw .mov/.mp4 of themselves talking to camera, asks for subtitles or inserts for a short, or says "check it before I upload".
 ---
 
 # Edit short
 
 **Goal:** the creator records, reviews and publishes. Everything in between is yours. A first cut should take minutes, not hours.
 
-Before starting, ask one question: **which style?** Read only that file from `styles/` (`studio.md`, `news-crt.md`, or one the user created from `styles/TEMPLATE.md`). If the user has no style yet, offer to build one with the template after the first cut.
+Before starting, ask one question: **which style?** Then read only that file from `styles/`.
+
+| Style | What it looks like | Use it for | File |
+|---|---|---|---|
+| **Modern Editorial** | The speaker in their own room, soft light, a quiet brand on top, serif headlines that come and go, documents and images cut in like a magazine | Takes, explainers, commentary on today's news | `styles/modern-editorial.md` |
+| **Vintage News Channel** | A broadcast seen on an old tube TV: washed VHS color, bulging glass, crisp news graphics on top | Stories about the present that rhyme with the past | `styles/vintage-news-channel.md` |
+| **Your own** | Whatever you define | — | copy `styles/TEMPLATE.md` |
+
+If the user has no style yet, offer to build one with the template after the first cut.
 
 ## Setup
 

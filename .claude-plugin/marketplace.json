@@ -12,7 +12,7 @@
     {
       "name": "short-video-editor",
       "source": "./plugins/short-video-editor",
-      "description": "From a raw talking-head recording to an edit-ready vertical short: take selection, voice-tight cuts, subtitles, inserts, two visual styles (Studio and News/CRT) and pre-publish QA.",
+      "description": "From a raw talking-head recording to an edit-ready vertical short: take selection, voice-tight cuts, subtitles, inserts, two visual styles (Modern Editorial and Vintage News Channel) and pre-publish QA.",
       "version": "0.1.0",
       "tags": ["video", "shorts", "reels", "ffmpeg", "editing"]
     }

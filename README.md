@@ -27,8 +27,8 @@ It ships with two styles and a template to write your own:
 
 | Style | Look |
 |---|---|
-| **Studio** | You in your own space, soft light, a quiet brand on top, headlines that come and go |
-| **News** | A broadcast on an old tube TV: VHS color, bulging glass, crisp news graphics on top |
+| **Modern Editorial** | You in your own room, soft light, a quiet brand on top, serif headlines that come and go, documents and images cut in like a magazine |
+| **Vintage News Channel** | A broadcast on an old tube TV: VHS color, bulging glass, crisp news graphics on top |
 
 Needs `ffmpeg` and Python 3. Transcription with Whisper. Face tracking and background separation use Apple Vision (macOS); the rest runs anywhere.
 

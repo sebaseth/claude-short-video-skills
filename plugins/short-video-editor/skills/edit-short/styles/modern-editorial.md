@@ -1,4 +1,4 @@
-# Style: Studio
+# Style: Modern Editorial
 
 Clean and modern. The speaker in their own space, a quiet brand on top, and the
 footage doing the work. For talks, takes and explainers.

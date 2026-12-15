@@ -1,4 +1,4 @@
-# Style: News (vintage CRT)
+# Style: Vintage News Channel
 
 The video looks like a broadcast seen on an old tube TV: washed VHS color, a bulging
 glass screen, and crisp news graphics on top. For stories about the present that rhyme
