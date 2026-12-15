@@ -22,8 +22,10 @@ You record yourself talking to camera. Claude does the rest up to publishing:
 - writes subtitles in whatever language you speak, and translated versions if you want them,
 - adds background music at a measured, comfortable level (and can generate original music if you connect a music-generation service),
 - delivers voice, music, subtitles and inserts as separate files, so you can still adjust in your editor,
+- places quote cards, images and clips at the right second, lowering your voice when a clip speaks,
 - shows you a 10-second preview with the style applied, and renders the whole video only after you OK it,
-- checks the final export (transcript, frames, loudness, first-frame silence) before you upload.
+- checks the final export (transcript, a contact sheet of frames, loudness, first-frame silence) before you upload,
+- prepares captions and timing for each platform, and posts only with your OK if you connect a posting tool.
 
 It ships with two styles, plus a guided way to build your own:
 

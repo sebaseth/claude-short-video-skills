@@ -12,7 +12,7 @@ Usage:
   mix_music.py cut.mp4 music.mp3 out.mp4 --below 18      # quieter, for dense talk
   mix_music.py cut.mp4 music.mp3 --music-only music-fitted.mp3   # deliver the music separately
 """
-import argparse, os, re, shutil, subprocess, sys
+import argparse, json, os, re, shutil, subprocess, sys
 
 FFMPEG = os.environ.get("FFMPEG") or shutil.which("ffmpeg") or "ffmpeg"
 
@@ -54,13 +54,26 @@ def main():
         subprocess.run([FFMPEG, "-v", "error", "-y", "-i", a.music, "-af", fit, "-b:a", "256k", a.music_only], check=True)
         print(f"ok {a.music_only}")
     if a.output:
-        graph = (f"[1:a]{fit}[m];[0:a][m]amix=inputs=2:normalize=0:duration=first,"
-                 f"loudnorm=I={a.target}:TP=-1.5:LRA=11[a]")
+        tmp = a.output + ".premix.mkv"
+        graph = f"[1:a]{fit}[m];[0:a][m]amix=inputs=2:normalize=0:duration=first[a]"
         subprocess.run([FFMPEG, "-v", "error", "-y", "-i", a.video, "-i", a.music, "-filter_complex", graph,
-                        "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
-                        "-movflags", "+faststart", a.output], check=True)
+                        "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "pcm_s16le", tmp], check=True)
+        normalize(tmp, a.output, a.target)
+        os.remove(tmp)
         print(f"ok {a.output}: final {lufs(a.output):.1f} LUFS")
 
+
+def normalize(src, out, target=-14.0):
+    """Two-pass loudnorm: measure first, then apply, so short videos land on target too."""
+    ln = f"loudnorm=I={target}:TP=-1.5:LRA=11"
+    err = subprocess.run([FFMPEG, "-hide_banner", "-nostats", "-i", src, "-map", "0:a:0", "-af",
+                          ln + ":print_format=json", "-f", "null", "-"], capture_output=True, text=True).stderr
+    m = json.loads(err[err.rindex("{"):err.rindex("}") + 1])
+    ln += (f":measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}"
+           f":measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true")
+    subprocess.run([FFMPEG, "-v", "error", "-y", "-i", src, "-map", "0:v?", "-map", "0:a:0", "-af", ln,
+                    "-ar", "48000", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", out],
+                   check=True)
 
 if __name__ == "__main__":
     main()

@@ -47,6 +47,7 @@ Use this when the user picks "my own style", says "make it look like this video"
 | Clips of people speaking | Claude alone with `yt-dlp` (asks before downloading) | Free |
 | **Generating original background music** | **Needs a music-generation service** connected to Claude through an API or an MCP tool (for example ElevenLabs Music, Suno, or a tool catalog that includes one) | Paid per track |
 | Using music the creator already has, or a free library track (YouTube Audio Library, Pixabay Music) | The creator downloads it; Claude fits and levels it | Free |
+| **Publishing to Instagram, TikTok, YouTube, X or LinkedIn** | **Needs a posting tool** connected to Claude (each platform's API, or a service that posts for you). Without one, Claude prepares the file, the caption and the time, and the creator uploads it | Free to paid, depends on the tool |
 
 If a step needs a tool that isn't connected, say so before starting and offer the free route.
 
@@ -63,11 +64,21 @@ Agree on these with the creator before they record. They make the first cut almo
 
 Use the words the creator actually says. Ask them once and write the list in their style file.
 
+## Before recording (send this to the creator once)
+
+- Turn off automatic framing on the camera (Center Stage on Mac and iPad); it makes the image drift.
+- Lock focus and exposure, otherwise the image "breathes" at the edges.
+- Sit close to the camera, mic on a stand, light from the front, 4K if possible.
+- After saying "cut", leave 2 seconds of silence before repeating, so the cut is clean.
+- Keep the same energy and volume to the last sentence. Endings tend to drop and become hard to hear.
+
 ## Steps
 
 1. **Transcribe** the raw file with word timestamps. Find the markers. Whisper invents repetitions inside silences: re-transcribe any doubtful stretch on its own before trusting it.
 2. **Cut** by complete sentence blocks.
-   - Remove pauses only where the audio is really silent (measured by energy), never using Whisper's word times: they can be 0.7 s early.
+   - Remove pauses only where the audio is really silent: energy below -36 dB for at least 0.55 s, leaving 0.18 s of air on each side. Never cut using Whisper's word times: they can be 0.7 s early and chop words.
+   - Every idea needs its context. If a sentence says "older", what came before must say older than what. Don't cut the setup of a line you keep.
+   - **The opening.** The first sentence should tell something that happened (who did what, and the twist: "Someone edited its memory. It changed it back."), not state an opinion. If the recording opens with a claim and a better opening exists later in the creator's own words, propose moving it up. Never write a new one for them.
    - Start the video, and every join, 0.1 s before the voice really starts. `scripts/voice_onset.py` measures it (RMS every 50 ms, first value above -40 dB). Otherwise viewers see the mouth move with no sound.
    - When a sentence starts twice ("and build… and build"), keep the second start. Check false starts by ear even when Whisper hides them.
    - Re-transcribe the cut to confirm there are no repeated or chopped words.
@@ -78,7 +89,7 @@ Use the words the creator actually says. Ask them once and write the list in the
    - `subtitles.srt`: at most 2 lines of about 18 characters (34 per block). Never edge to edge: Instagram crops the sides. Names and acronyms corrected. `scripts/make_subs.py` turns it into a styled `.ass` file.
    - **Any language.** Subtitles go in the language spoken (Whisper detects it; pass the language when it guesses wrong, and check names by ear). If the creator wants another language too, translate the `.srt` keeping the same timings and line limits, and deliver one file per language (`subtitles-en.srt`, `subtitles-es.srt`). Translate faithfully, without adding ideas. Pick a font that has every character of that language (accents, ñ, non-Latin scripts) and check one frame per language.
    - `map.md`: minute in the raw file, minute in the cut, the sentence, and the suggested insert. Flag doubtful joins with ⚠️.
-4. **Inserts in `inserts/`** (how each one looks is in the style file):
+4. **Inserts in `inserts/`** (how each one looks is in the style file). List them with their seconds in `inserts.json` and place them with `scripts/place_inserts.py` (fades, centered, voice drops while a clip plays, `"full": true` for hard cuts to full-screen images). Order depends on the style: in Vintage News Channel place them **before** the style pass so archive footage gets the same VHS look; in Modern Editorial place them **after**, so documents and images stay clean and sharp:
    - **Quotes:** only text verified in the original source. If translated, mark it "(tr.)".
    - **People speaking:** a clip from the official channel (`yt-dlp --download-sections`), trimmed to the sentence, with a lower third. No faces of third parties who aren't the person quoted. Say what you'll download and from where before downloading.
    - **Archive images:** public domain or CC BY (Wikimedia Commons, Wellcome Collection), with the license noted.
@@ -88,15 +99,17 @@ Use the words the creator actually says. Ask them once and write the list in the
    - **Generate (needs a music service, see the table above):** write a short brief: instrumental, no vocals, genre and mood, tempo (around 90–110 BPM for talk), length = video length + 5 s, no sudden drops or builds that compete with the voice. Make 2 options and let the creator pick by listening to the 10-second preview.
    - **Level by measuring, never by ear alone:** `scripts/mix_music.py` measures voice and music and sets the music 14 LU under the voice (use 16–18 for fast, dense talk), loops or trims it, fades it in and out, and normalizes the mix to -14 LUFS. Deliver the leveled music as its own file too.
    - Even level the whole video, no ducking, unless the style says otherwise.
-6. **Preview 10 seconds first, always.** Before rendering the whole video, render about 10 seconds with the style applied: a stretch that has the speaker, at least one insert and a subtitle. Show a few frames (or the clip) and wait for the creator's OK. Only then render everything. A full render takes minutes and a wrong look is found in seconds; this applies to every video, not only new styles.
-7. **Apply the style to the whole video** with its script and settings (see the style file).
-8. **QA the export before publishing:**
+6. **Take one thing out.** Before the preview, go through the plan and remove one effect per crowded moment: one effect at a time, and clean talking stretches in between. Viewers stay for the person, not the effects.
+7. **Preview 10 seconds first, always.** Before rendering the whole video, render about 10 seconds with the style applied: a stretch that has the speaker, at least one insert and a subtitle. Show a few frames (or the clip) and wait for the creator's OK. Only then render everything. A full render takes minutes and a wrong look is found in seconds; this applies to every video, not only new styles.
+8. **Apply the style to the whole video** with its script and settings (see the style file).
+9. **QA the export before publishing** (`scripts/qa_check.py` does the measuring and writes `qa/qa.md` with a contact sheet):
    - Transcribe the final file end to end, and check the music never covers a word.
    - Grab a frame every 4 seconds and look at them.
-   - Normalize to -14 LUFS (`loudnorm`), copying the video stream without re-encoding.
+   - Final loudness -14 LUFS (`scripts/mix_music.py` normalizes in two passes, copying the video without re-encoding).
    - Measure the leading silence of the final file (under 0.15 s) and look at the first frames.
    - Tell the creator what you checked and what you didn't.
-9. **Clips for X (optional):** each clip must start and end an idea, not just a sentence. Rough length: 30 s clips for a 2–3 minute video, 1 minute clips for 4+ minutes. Check each clip by hand.
+10. **Clips for X (optional):** each clip must start and end an idea, not just a sentence. Rough length: 30 s clips for a 2–3 minute video, 1 minute clips for 4+ minutes. Check each clip by hand.
+11. **Publish (only with the creator's OK).** Prepare the caption for each platform, the cover frame and a suggested time based on when their followers are active. If a posting tool is connected, schedule it and check each post went live; if one fails, say so and let the creator upload it by hand. Without a tool, hand over file, caption and time.
 
 ## Rules
 
