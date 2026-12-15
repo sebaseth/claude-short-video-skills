@@ -47,7 +47,7 @@ MONO = next((f for f in ["/System/Library/Fonts/Menlo.ttc", "/usr/share/fonts/tr
              if os.path.exists(f)), "")
 # News panel geometry (lower half, leaves the face and the top graphics free)
 TV_X, TV_Y, TV_W, TV_H = 90, 700, 900, 500
-CARD_W, CARD_Y, CARD_MAX_H = 900, 760, 1060
+CARD_W, CARD_TOP_MIN, CARD_BOTTOM, CARD_MAX_H = 900, 760, 1640, 1060  # short cards sit low, tall ones rise
 
 
 def probe(path):
@@ -141,6 +141,7 @@ def main():
     ap.add_argument("cut"); ap.add_argument("inserts"); ap.add_argument("output")
     ap.add_argument("--brand", default="", help="brand name shown in the news panel header")
     ap.add_argument("--accent", default="0x2BD67B")
+    ap.add_argument("--subs", help=".ass subtitles: on top of full-screen images, under cards and panels")
     a = ap.parse_args()
 
     base = os.path.dirname(os.path.abspath(a.inserts))
@@ -160,6 +161,7 @@ def main():
             sys.exit(f"Insert {n}: 'to' must be after 'from'")
         if mode == "full":
             x["path"] = it["file"]
+            x["source"] = it.get("source")
             x["video"] = os.path.splitext(it["file"])[1].lower() in VIDEO_EXT
             x["audio"] = bool(it.get("audio", x["video"])) and x["video"] and "Audio:" in probe(it["file"])
             x["clip_from"] = secs(it.get("clip_from", 0))
@@ -186,16 +188,31 @@ def main():
 
     fc = [f"[0:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS},setsar=1[v0]"]
     last = "v0"
-    for k, it in enumerate(items, 1):
+    # full-screen inserts first, then subtitles (they stay readable on top of images),
+    # then cards / news panels / lower thirds, which cover the subtitles while they are on
+    order = [k for k, it in enumerate(items, 1) if it["mode"] == "full"] + ["subs"] + \
+            [k for k, it in enumerate(items, 1) if it["mode"] != "full"]
+    for k in order:
+        if k == "subs":
+            if a.subs:
+                fc.append(f"[{last}]ass='{a.subs}'[vs]"); last = "vs"
+            continue
+        it = items[k - 1]
         t0, t1 = it["a"], it["b"]
         on = f"enable='between(t,{t0:.3f},{t1:.3f})'"
         if it["mode"] == "full":
             fc.append(f"[{it['idx']}:v]fps={FPS},scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},"
                       f"setsar=1,setpts=PTS-STARTPTS+{t0:.3f}/TB[i{k}]")
             fc.append(f"[{last}][i{k}]overlay=0:0:eof_action=pass:{on}[o{k}]")
+            if it.get("source"):
+                sf = os.path.join(tmp, f"src{k}.txt"); open(sf, "w").write(it["source"].upper())
+                fc.append(f"[o{k}]drawtext=fontfile='{MONO}':textfile='{sf}':fontsize=22:fontcolor=0xb0b0b0:"
+                          f"x=(w-tw)/2:y=1850:shadowcolor=black@0.7:shadowx=0:shadowy=2:{on}[o{k}s]")
+                last = f"o{k}s"; continue
         elif it["mode"] == "card":
             fc.append(f"[{it['idx']}:v]fps={FPS},format=rgba,setpts=PTS-STARTPTS+{t0:.3f}/TB[i{k}]")
-            y = f"{CARD_Y - it['pad']}+({H}-{CARD_Y - it['pad']})*pow(max(0\\,1-(t-{t0:.3f})/0.35)\\,3)"
+            top = max(CARD_TOP_MIN, CARD_BOTTOM - it["ch"]) - 0  # card incl. shadow padding
+            y = f"{top}+({H}-{top})*pow(max(0\\,1-(t-{t0:.3f})/0.35)\\,3)"
             fc.append(f"[{last}][i{k}]overlay=x=(W-w)/2:y='{y}':eof_action=pass:{on}[o{k}]")
         else:
             fc.append(f"[{it['idx']}:v]fps={FPS},format=rgba,setpts=PTS-STARTPTS+{t0:.3f}/TB[i{k}]")

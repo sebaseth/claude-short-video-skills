@@ -95,7 +95,7 @@ Use the words the creator actually says. Ask them once and write the list in the
    - `tv` (Vintage News Channel): a news panel in the lower half with a header, showing a quote typed in monospace with its source, or an image. Grey flash when it comes on.
    - `lower-third` (Vintage News Channel): name bar with a detail line and color stripes, for whoever is on screen in archive footage.
 
-   Order with the style pass: Modern Editorial places everything **after** `editorial_pass.py`. Vintage News Channel places `full` inserts **before** `vintage_news_pass.py` (archive footage gets the VHS look too) and `tv` / `lower-third` **after** it (graphics stay crisp on top). What goes in each insert:
+   Order with the style pass: Modern Editorial places everything **after** `editorial_pass.py`, and the subtitles go in this last step (`--subs`), so they stay on top of full-screen images and hide under cards. Full-screen images take a `source` line at the bottom. Vintage News Channel places `full` inserts **before** `vintage_news_pass.py` (archive footage gets the VHS look too) and `tv` / `lower-third` **after** it (graphics stay crisp on top). What goes in each insert:
 
    - **Quotes:** only text verified in the original source. If translated, mark it "(tr.)".
    - **People speaking:** a clip from the official channel (`yt-dlp --download-sections`), trimmed to the sentence, with a lower third. No faces of third parties who aren't the person quoted. Say what you'll download and from where before downloading.
