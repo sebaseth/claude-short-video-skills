@@ -1,0 +1,66 @@
+---
+name: edit-short
+description: Turns a raw talking-head recording into an edit-ready vertical short (Reels, TikTok, Shorts, X). Picks the good takes from spoken markers, cuts on real silences, starts every cut exactly on the voice, delivers voice, music, subtitles and inserts as separate files, applies a visual style (Studio or News/CRT, or your own), and QA-checks the export before you publish. Use when someone says "I recorded the short", "edit my video", "make the first cut", hands over a raw .mov/.mp4 of themselves talking to camera, asks for subtitles or inserts for a short, or says "check it before I upload".
+---
+
+# Edit short
+
+**Goal:** the creator records, reviews and publishes. Everything in between is yours. A first cut should take minutes, not hours.
+
+Before starting, ask one question: **which style?** Read only that file from `styles/` (`studio.md`, `news-crt.md`, or one the user created from `styles/TEMPLATE.md`). If the user has no style yet, offer to build one with the template after the first cut.
+
+## Setup
+
+- `ffmpeg` 6+ (with libass), Python 3.10+.
+- Transcription with word timestamps: `mlx-whisper` on Apple Silicon (`mlx-community/whisper-large-v3-turbo`) or `openai-whisper` / `faster-whisper` elsewhere.
+- Optional: `yt-dlp` for clips of people being quoted. macOS only: the Swift helpers in `scripts/` (face tracking, person masks) use Apple's Vision framework.
+- One folder per video: `<video>/` with `paquete/` (deliverables), `inserts/` and the raw file.
+
+## Recording markers
+
+Agree on these with the creator before they record. They make the first cut almost automatic:
+
+| Says on camera | Meaning |
+|---|---|
+| "keep this" | This take goes in, no matter what |
+| "cut" | Discard the take just said |
+| "this stays" | An improvisation that stays in |
+| (no marker) | The last complete take of that sentence wins |
+
+Use the words the creator actually says. Ask them once and write the list in their style file.
+
+## Steps
+
+1. **Transcribe** the raw file with word timestamps. Find the markers. Whisper invents repetitions inside silences: re-transcribe any doubtful stretch on its own before trusting it.
+2. **Cut** by complete sentence blocks.
+   - Remove pauses only where the audio is really silent (measured by energy), never using Whisper's word times: they can be 0.7 s early.
+   - Start the video, and every join, 0.1 s before the voice really starts. `scripts/voice_onset.py` measures it (RMS every 50 ms, first value above -40 dB). Otherwise viewers see the mouth move with no sound.
+   - When a sentence starts twice ("and build… and build"), keep the second start. Check false starts by ear even when Whisper hides them.
+   - Re-transcribe the cut to confirm there are no repeated or chopped words.
+   - Normalize the voice in the cut (`loudnorm=I=-16`) before any mixing; most home mics record low.
+3. **Deliver to `paquete/`, everything separate**, so the creator can still change things in their editor:
+   - `cut-no-inserts-no-music.mp4`
+   - `music-<name>.mp3`, trimmed to length, with fades. Never mixed into the voice.
+   - `subtitles.srt`: at most 2 lines of about 18 characters (34 per block). Never edge to edge: Instagram crops the sides. Names and acronyms corrected. `scripts/make_subs.py` turns it into a styled `.ass` file.
+   - `map.md`: minute in the raw file, minute in the cut, the sentence, and the suggested insert. Flag doubtful joins with ⚠️.
+4. **Inserts in `inserts/`** (how each one looks is in the style file):
+   - **Quotes:** only text verified in the original source. If translated, mark it "(tr.)".
+   - **People speaking:** a clip from the official channel (`yt-dlp --download-sections`), trimmed to the sentence, with a lower third. No faces of third parties who aren't the person quoted. Say what you'll download and from where before downloading.
+   - **Archive images:** public domain or CC BY (Wikimedia Commons, Wellcome Collection), with the license noted.
+   - Pick 1 to 3 **keywords** per video, always from what the creator said, and list them in `map.md` so they can veto them.
+5. **Apply the style** with its script and settings (see the style file).
+6. **QA the export before publishing:**
+   - Transcribe the final file end to end.
+   - Grab a frame every 4 seconds and look at them.
+   - Normalize to -14 LUFS (`loudnorm`), copying the video stream without re-encoding.
+   - Measure the leading silence of the final file (under 0.15 s) and look at the first frames.
+   - Tell the creator what you checked and what you didn't.
+7. **Clips for X (optional):** each clip must start and end an idea, not just a sentence. Rough length: 30 s clips for a 2–3 minute video, 1 minute clips for 4+ minutes. Check each clip by hand.
+
+## Rules
+
+- Good improvisations stay, especially at the end. If two say the same thing, keep the stronger one.
+- Never add ideas to the script. Quotes are always verified.
+- Max length: 3:00 for Instagram. Longer is fine on platforms that allow it.
+- Nothing gets published without the creator's OK.
+- When the creator corrects something twice, write it into their style file so it doesn't happen a third time.

@@ -1,0 +1,37 @@
+# Claude skills
+
+Skills for [Claude Code](https://claude.com/claude-code) that I use every week to make content with agents. Each one comes from real work: it has been run, corrected and run again.
+
+## Install
+
+In Claude Code:
+
+```
+/plugin marketplace add sebaseth/claude-skills
+/plugin install short-video-editor@aldasoro
+```
+
+## Skills
+
+### short-video-editor
+
+You record yourself talking to camera. Claude does the rest up to publishing:
+
+- picks the good takes from words you say while recording ("keep this", "cut"),
+- cuts on real silences and starts every cut exactly when your voice starts,
+- delivers voice, music, subtitles and inserts as separate files, so you can still adjust in your editor,
+- applies a visual style,
+- checks the final export (transcript, frames, loudness, first-frame silence) before you upload.
+
+It ships with two styles and a template to write your own:
+
+| Style | Look |
+|---|---|
+| **Studio** | You in your own space, soft light, a quiet brand on top, headlines that come and go |
+| **News** | A broadcast on an old tube TV: VHS color, bulging glass, crisp news graphics on top |
+
+Needs `ffmpeg` and Python 3. Transcription with Whisper. Face tracking and background separation use Apple Vision (macOS); the rest runs anywhere.
+
+## License
+
+MIT

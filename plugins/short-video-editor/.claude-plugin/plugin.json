@@ -1,0 +1,9 @@
+{
+  "name": "short-video-editor",
+  "version": "0.1.0",
+  "description": "From a raw talking-head recording to an edit-ready vertical short: take selection, voice-tight cuts, subtitles, inserts, two visual styles (Studio and News/CRT) and pre-publish QA.",
+  "author": { "name": "Sebastián Aldasoro", "url": "https://lab.aldasoro.xyz" },
+  "repository": "https://github.com/sebaseth/claude-skills",
+  "license": "MIT",
+  "keywords": ["video", "shorts", "reels", "ffmpeg", "editing"]
+}

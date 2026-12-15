@@ -1,0 +1,20 @@
+{
+  "name": "aldasoro",
+  "owner": {
+    "name": "Sebastián Aldasoro",
+    "url": "https://github.com/sebaseth"
+  },
+  "metadata": {
+    "description": "Claude Code skills from a working creator: the tools I actually use to make content with agents.",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "short-video-editor",
+      "source": "./plugins/short-video-editor",
+      "description": "From a raw talking-head recording to an edit-ready vertical short: take selection, voice-tight cuts, subtitles, inserts, two visual styles (Studio and News/CRT) and pre-publish QA.",
+      "version": "0.1.0",
+      "tags": ["video", "shorts", "reels", "ffmpeg", "editing"]
+    }
+  ]
+}
