@@ -23,12 +23,13 @@ You record yourself talking to camera. Claude does the rest up to publishing:
 - applies a visual style,
 - checks the final export (transcript, frames, loudness, first-frame silence) before you upload.
 
-It ships with two styles and a template to write your own:
+It ships with two styles, plus a guided way to build your own:
 
 | Style | Look |
 |---|---|
 | **Modern Editorial** | You in your own room, soft light, a quiet brand on top, serif headlines that come and go, documents and images cut in like a magazine |
 | **Vintage News Channel** | A broadcast on an old tube TV: VHS color, bulging glass, crisp news graphics on top |
+| **Your own** | Show Claude 1–3 videos you love; it tests variations on your footage, you pick, and it writes the style down so every next video matches |
 
 Needs `ffmpeg` and Python 3. Transcription with Whisper. Face tracking and background separation use Apple Vision (macOS); the rest runs anywhere.
 
