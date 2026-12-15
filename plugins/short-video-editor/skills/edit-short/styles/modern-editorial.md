@@ -27,7 +27,7 @@ footage doing the work. For talks, takes and explainers.
 
 ## Sound
 - Soft hit + click on each cut to an image, whoosh on cards, a hit when a quote lands.
-- Music low (about 0.14) and even, no ducking.
+- Music even and under the voice: 14 LU below it with `scripts/mix_music.py`, no ducking.
 - Final at -14 LUFS with a limiter.
 
 ## Recording
