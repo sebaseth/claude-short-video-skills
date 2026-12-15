@@ -19,6 +19,10 @@ has a mode:
                 keyword in green italic; "news" = black monospace on a yellow box, second
                 line on a magenta box.
 
+  name          (Modern Editorial) full-screen dark card with a person's name: first word in
+                white serif, second in green italic, each sliding in from its side, plus a
+                small detail line. For someone who isn't on camera.
+
 Cards can also underline their key line when it's said: "underline": [x, y, width] in the
 card image's own pixels, and "underline_at": the second the phrase is spoken.
 
@@ -185,8 +189,8 @@ def main():
     items = []
     for n, it in enumerate(json.load(open(a.inserts))):
         mode = it.get("mode", "full")
-        if mode not in ("full", "card", "tv", "lower-third", "words"):
-            sys.exit(f"Unknown mode '{mode}'. Use full, card, tv, lower-third or words.")
+        if mode not in ("full", "card", "tv", "lower-third", "words", "name"):
+            sys.exit(f"Unknown mode '{mode}'. Use full, card, tv, lower-third, words or name.")
         if it.get("file"):
             it["file"] = it["file"] if os.path.isabs(it["file"]) else os.path.join(base, it["file"])
             if not os.path.exists(it["file"]):
@@ -210,6 +214,12 @@ def main():
                 sc = (x["cw"] - 2 * x["pad"]) / iw
                 ux, uy, uw = it["underline"]
                 x["ul"] = (ux * sc, uy * sc, uw * sc, secs(it.get("underline_at", it["from"])))
+        elif mode == "name":
+            x["video"] = False; x["path"] = None
+            first, _, second = it["name"].partition(" ")
+            for key, val in (("first", first), ("second", second), ("detail", it.get("detail", ""))):
+                f = os.path.join(tmp, f"name{n}{key}.txt"); open(f, "w").write(val.upper() if key == "detail" else val)
+                x[key] = f
         elif mode == "words":
             x["path"] = os.path.join(tmp, f"words{n}.png"); x["video"] = False
             make_words(it, x["path"], tmp, a.look, a.accent, a.serif, a.serif_italic)
@@ -223,11 +233,13 @@ def main():
     inputs = ["-i", a.cut]
     for k, it in enumerate(items, 1):
         d = it["b"] - it["a"]
+        if it["path"] is None:
+            continue
         if it["video"]:
             inputs += ["-ss", f"{it['clip_from']:.3f}", "-t", f"{d:.3f}", "-i", it["path"]]
         else:
             inputs += ["-loop", "1", "-framerate", str(FPS), "-t", f"{d:.3f}", "-i", it["path"]]
-        it["idx"] = k
+        it["idx"] = len([x for x in inputs if x == "-i"]) - 1
 
     fc = [f"[0:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS},setsar=1[v0]"]
     last = "v0"
@@ -252,6 +264,15 @@ def main():
                 fc.append(f"[o{k}]drawtext=fontfile='{MONO}':textfile='{sf}':fontsize=22:fontcolor=0xb0b0b0:"
                           f"x=(w-tw)/2:y=1850:shadowcolor=black@0.7:shadowx=0:shadowy=2:{on}[o{k}s]")
                 last = f"o{k}s"; continue
+        elif it["mode"] == "name":
+            ease = f"pow(max(0\\,1-(t-{t0:.3f})/0.3)\\,3)"
+            fc.append(f"[{last}]drawbox=x=0:y=0:w={W}:h={H}:c=0x050505:t=fill:{on},"
+                      f"drawtext=fontfile='{a.serif}':textfile='{it['first']}':fontsize=190:fontcolor=white:"
+                      f"x='(w-tw)/2-500*{ease}':y=700:{on},"
+                      f"drawtext=fontfile='{a.serif_italic}':textfile='{it['second']}':fontsize=190:fontcolor={a.accent}:"
+                      f"x='(w-tw)/2+500*{ease}':y=880:{on},"
+                      f"drawtext=fontfile='{MONO}':textfile='{it['detail']}':fontsize=32:fontcolor=0x9a9a9a:"
+                      f"x=(w-tw)/2:y=1130:enable='between(t,{t0 + 0.15:.3f},{t1:.3f})'[o{k}]")
         elif it["mode"] == "card":
             fc.append(f"[{it['idx']}:v]fps={FPS},format=rgba,setpts=PTS-STARTPTS+{t0:.3f}/TB[i{k}]")
             top = max(CARD_TOP_MIN, CARD_BOTTOM - it["ch"]) - 0  # card incl. shadow padding

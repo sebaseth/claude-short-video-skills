@@ -19,6 +19,11 @@ with the past.
 ## Inserts
 Placed with `scripts/place_inserts.py`: `full` archive footage before the style pass, `tv` panels (quotes with their source), `lower-third` name bars and `words` key phrases (`--look news`: black monospace on yellow, second line on magenta) after it.
 
+## Palette and type (keep them fixed)
+- Big phrases: IBM Plex Mono Medium (or any monospace) 96, black; first line on yellow `#FFE600`, second on magenta `#FF2BD6`; 128 px tall boxes, centered, from y = 1040, above the subtitles. On screen 1–5 s, while the phrase is said.
+- Name bars: magenta `#FF3DA5` with white monospace, detail line on white, six color stripes below.
+- All graphics straight and sharp on top of the tube treatment.
+
 ## Graphics ideas that fit
 - Monospace date stamp top right ("DEC 14 1984"), flipping to today's date with a white flash at the turn.
 - "PLAY ▶" top right like a VCR.
