@@ -13,16 +13,27 @@ Before starting, ask one question: **which style?** Then read only that file fro
 |---|---|---|---|
 | **Modern Editorial** | The speaker in their own room, soft light, a quiet brand on top, serif headlines that come and go, documents and images cut in like a magazine | Takes, explainers, commentary on today's news | `styles/modern-editorial.md` |
 | **Vintage News Channel** | A broadcast seen on an old tube TV: washed VHS color, bulging glass, crisp news graphics on top | Stories about the present that rhyme with the past | `styles/vintage-news-channel.md` |
-| **Your own** | Whatever you define | — | copy `styles/TEMPLATE.md` |
+| **Your own** | Built with the user from videos they love, tested on their own footage | Anything the first two don't fit | `styles/<name>.md`, see below |
 
-If the user has no style yet, offer to build one with the template after the first cut.
+If the user has no style yet, or neither fits, offer to build their own (next section).
+
+## Create your own style
+
+Use this when the user picks "my own style", says "make it look like this video", or corrects the same visual thing more than once.
+
+1. **References.** Ask for 1 to 3 videos they love (links or files) and, in their own words, what they like in each one. One question at a time.
+2. **Read them closely.** Grab a frame every 2 seconds and listen to the sound. Write down, with numbers where you can: framing and zooms, color and light, typefaces and where text sits, how images and documents come in, sound effects and music, pace of the cuts.
+3. **Take the decisions, not the look-alike.** Separate the choices behind the style (subtitles under the chin, hard cuts to full-screen images, two typefaces) from what belongs to that creator (their brand, logo, recognizable graphics). Never copy someone's brand.
+4. **Test before writing.** Render 10 seconds of the user's own footage in 2 or 3 variations, starting from the closest script (`editorial_pass.py` or `vintage_news_pass.py`, changing their flags). Show the frames side by side and let the user pick.
+5. **Write the style.** Copy `styles/TEMPLATE.md` to `styles/<name>.md`, fill it with the chosen numbers, and add a row to the table above. Name it by what it looks like ("Vintage News Channel"), not by the reference. If it needs effects the scripts don't have, copy the closest script to `scripts/<name>_pass.py` and change it there.
+6. **Let it grow.** Each time the user corrects the same thing twice, add one line to "Rules learned" in that style file, with why.
 
 ## Setup
 
 - `ffmpeg` 6+ (with libass), Python 3.10+.
 - Transcription with word timestamps: `mlx-whisper` on Apple Silicon (`mlx-community/whisper-large-v3-turbo`) or `openai-whisper` / `faster-whisper` elsewhere.
 - Optional: `yt-dlp` for clips of people being quoted. macOS only: the Swift helpers in `scripts/` (face tracking, person masks) use Apple's Vision framework.
-- One folder per video: `<video>/` with `paquete/` (deliverables), `inserts/` and the raw file.
+- One folder per video: `<video>/` with `package/` (deliverables), `inserts/` and the raw file.
 
 ## Recording markers
 
@@ -46,7 +57,7 @@ Use the words the creator actually says. Ask them once and write the list in the
    - When a sentence starts twice ("and build… and build"), keep the second start. Check false starts by ear even when Whisper hides them.
    - Re-transcribe the cut to confirm there are no repeated or chopped words.
    - Normalize the voice in the cut (`loudnorm=I=-16`) before any mixing; most home mics record low.
-3. **Deliver to `paquete/`, everything separate**, so the creator can still change things in their editor:
+3. **Deliver to `package/`, everything separate**, so the creator can still change things in their editor:
    - `cut-no-inserts-no-music.mp4`
    - `music-<name>.mp3`, trimmed to length, with fades. Never mixed into the voice.
    - `subtitles.srt`: at most 2 lines of about 18 characters (34 per block). Never edge to edge: Instagram crops the sides. Names and acronyms corrected. `scripts/make_subs.py` turns it into a styled `.ass` file.
