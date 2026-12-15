@@ -89,7 +89,14 @@ Use the words the creator actually says. Ask them once and write the list in the
    - `subtitles.srt`: at most 2 lines of about 18 characters (34 per block). Never edge to edge: Instagram crops the sides. Names and acronyms corrected. `scripts/make_subs.py` turns it into a styled `.ass` file.
    - **Any language.** Subtitles go in the language spoken (Whisper detects it; pass the language when it guesses wrong, and check names by ear). If the creator wants another language too, translate the `.srt` keeping the same timings and line limits, and deliver one file per language (`subtitles-en.srt`, `subtitles-es.srt`). Translate faithfully, without adding ideas. Pick a font that has every character of that language (accents, ñ, non-Latin scripts) and check one frame per language.
    - `map.md`: minute in the raw file, minute in the cut, the sentence, and the suggested insert. Flag doubtful joins with ⚠️.
-4. **Inserts in `inserts/`** (how each one looks is in the style file). List them with their seconds in `inserts.json` and place them with `scripts/place_inserts.py` (fades, centered, voice drops while a clip plays, `"full": true` for hard cuts to full-screen images). Order depends on the style: in Vintage News Channel place them **before** the style pass so archive footage gets the same VHS look; in Modern Editorial place them **after**, so documents and images stay clean and sharp:
+4. **Inserts in `inserts/`.** Never a small picture floating over the speaker's face: it looks raw. Each insert has a mode, and `scripts/place_inserts.py` places it at the right second from `inserts.json`:
+   - `full` (both styles): hard cut to the image or clip filling the frame. Photos, paintings, archive footage. A clip with sound lowers the speaker's voice while it plays.
+   - `card` (Modern Editorial): a document or screenshot slides up from the bottom with rounded corners and a shadow, the face still visible above.
+   - `tv` (Vintage News Channel): a news panel in the lower half with a header, showing a quote typed in monospace with its source, or an image. Grey flash when it comes on.
+   - `lower-third` (Vintage News Channel): name bar with a detail line and color stripes, for whoever is on screen in archive footage.
+
+   Order with the style pass: Modern Editorial places everything **after** `editorial_pass.py`. Vintage News Channel places `full` inserts **before** `vintage_news_pass.py` (archive footage gets the VHS look too) and `tv` / `lower-third` **after** it (graphics stay crisp on top). What goes in each insert:
+
    - **Quotes:** only text verified in the original source. If translated, mark it "(tr.)".
    - **People speaking:** a clip from the official channel (`yt-dlp --download-sections`), trimmed to the sentence, with a lower third. No faces of third parties who aren't the person quoted. Say what you'll download and from where before downloading.
    - **Archive images:** public domain or CC BY (Wikimedia Commons, Wellcome Collection), with the license noted.

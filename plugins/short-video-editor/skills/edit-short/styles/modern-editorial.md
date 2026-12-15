@@ -21,6 +21,7 @@ footage doing the work. For talks, takes and explainers.
 - **Big words** to stress one of the speaker's lines: white serif with the keyword in green italic, above the subtitles.
 
 ## Inserts
+Placed with `scripts/place_inserts.py` after the style pass: `card` for things to read, `full` for things to look at.
 - **Things to read** (posts, documents, papers): a card slides up from the bottom with rounded corners and a shadow, face stays visible above, a green underline appears under the key phrase as it's said. High-res captures only.
 - **Things to look at** (photos, paintings, engravings): hard cut to full screen, no zoom. When several things are named in a row, a burst of 3–4 full-screen images. Source line at the bottom ("SOURCE: …").
 - **Full-screen cards** for someone not on camera: name card, or a verbatim quote with a synced underline, attribution and "VERBATIM". Never put someone else's name over the speaker's face.

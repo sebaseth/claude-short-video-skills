@@ -16,6 +16,9 @@ with the past.
 - Same treatment in every language version of a video.
 - Optional ending: the TV switches off (`--tv-off`): the picture closes to a line, the line to a dot, the dot fades, with a short electric whine.
 
+## Inserts
+Placed with `scripts/place_inserts.py`: `full` archive footage before the style pass, `tv` panels (quotes with their source) and `lower-third` name bars after it.
+
 ## Graphics ideas that fit
 - Monospace date stamp top right ("DEC 14 1984"), flipping to today's date with a white flash at the turn.
 - "PLAY ▶" top right like a VCR.
