@@ -4,7 +4,7 @@ The video looks like a broadcast seen on an old tube TV: washed VHS color, a bul
 glass screen, and crisp news graphics on top. For stories about the present that rhyme
 with the past.
 
-**Script:** `scripts/vintage_news_pass.py`. Subtitles: `scripts/make_subs.py`.
+**Script:** `~/.short-video-editor/tools/vintage_news_pass.py`. Subtitles: `~/.short-video-editor/tools/make_subs.py`.
 
 ## The look, in order
 1. **VHS color:** drop to 432x768 and scale back up, split red/blue by 6 px, saturation 1.3, contrast 1.1. Pull red slightly out of shadows and mids (-0.03) so orange sunlight doesn't burn.
@@ -17,7 +17,7 @@ with the past.
 - Optional ending: the TV switches off (`--tv-off`): the picture closes to a line, the line to a dot, the dot fades, with a short electric whine.
 
 ## Inserts
-Placed with `scripts/place_inserts.py`: `full` archive footage before the style pass, `tv` panels (quotes with their source), `lower-third` name bars and `words` key phrases (`--look news`: black monospace on yellow, second line on magenta) after it.
+Placed with `~/.short-video-editor/tools/place_inserts.py`: `full` archive footage before the style pass, `tv` panels (quotes with their source), `lower-third` name bars and `words` key phrases (`--look news`: black monospace on yellow, second line on magenta) after it.
 
 ## Palette and type (keep them fixed)
 - Big phrases: IBM Plex Mono Medium (or any monospace) 96, black; first line on yellow `#FFE600`, second on magenta `#FF2BD6`; 128 px tall boxes, centered, from y = 1040, above the subtitles. On screen 1–5 s, while the phrase is said.

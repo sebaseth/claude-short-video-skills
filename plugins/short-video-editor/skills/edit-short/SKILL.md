@@ -25,14 +25,16 @@ Use this when the user picks "my own style", says "make it look like this video"
 2. **Read them closely.** Grab a frame every 2 seconds and listen to the sound. Write down, with numbers where you can: framing and zooms, color and light, typefaces and where text sits, how images and documents come in, sound effects and music, pace of the cuts.
 3. **Take the decisions, not the look-alike.** Separate the choices behind the style (subtitles under the chin, hard cuts to full-screen images, two typefaces) from what belongs to that creator (their brand, logo, recognizable graphics). Never copy someone's brand.
 4. **Test before writing.** Render 10 seconds of the user's own footage in 2 or 3 variations, starting from the closest script (`editorial_pass.py` or `vintage_news_pass.py`, changing their flags). Show the frames side by side and let the user pick.
-5. **Write the style.** Copy `styles/TEMPLATE.md` to `styles/<name>.md`, fill it with the chosen numbers, and add a row to the table above. Name it by what it looks like ("Vintage News Channel"), not by the reference. If it needs effects the scripts don't have, copy the closest script to `scripts/<name>_pass.py` and change it there.
+5. **Write the style.** Copy `styles/TEMPLATE.md` to `styles/<name>.md`, fill it with the chosen numbers, and add a row to the table above. Name it by what it looks like ("Vintage News Channel"), not by the reference. If it needs effects the scripts don't have, copy the closest script to `~/.short-video-editor/tools/<name>_pass.py` and change it there.
 6. **Let it grow.** Each time the user corrects the same thing twice, add one line to "Rules learned" in that style file, with why.
 
 ## Setup
 
+- **The tools.** The editing tools ship as plain code inside `reference/tools.md`, so you can read every line before anything runs. Before the first edit, and whenever `reference/tools.md` has a newer `Tools version` than `~/.short-video-editor/tools/VERSION`, write each code block to `~/.short-video-editor/tools/<file name>` exactly as it appears, then write the version number to `~/.short-video-editor/tools/VERSION`. Tell the user which folder you created. Run them with `python3` (or `swift` for the `.swift` helpers).
+
 - `ffmpeg` 6+ (with libass), Python 3.10+.
 - Transcription with word timestamps: `mlx-whisper` on Apple Silicon (`mlx-community/whisper-large-v3-turbo`) or `openai-whisper` / `faster-whisper` elsewhere.
-- Optional: `yt-dlp` for clips of people being quoted. macOS only: the Swift helpers in `scripts/` (face tracking, person masks) use Apple's Vision framework.
+- Optional: `yt-dlp` for clips of people being quoted. macOS only: the Swift helpers in the tools folder (face tracking, person masks) use Apple's Vision framework.
 - One folder per video: `<video>/` with `package/` (deliverables), `inserts/` and the raw file.
 
 ## What Claude does alone, and what needs an outside tool
@@ -42,7 +44,7 @@ Use this when the user picks "my own style", says "make it look like this video"
 | Transcribing, finding takes, cutting, voice-tight joins | Claude alone, with Whisper and ffmpeg running on the computer | Free |
 | Subtitles in the spoken language, and translated subtitles | Claude alone | Free |
 | Applying the style, graphics, headlines, cards | Claude alone (ffmpeg; Apple Vision on macOS for face tracking and background separation) | Free |
-| Music level, fades, final loudness | Claude alone (`scripts/mix_music.py`) | Free |
+| Music level, fades, final loudness | Claude alone (`~/.short-video-editor/tools/mix_music.py`) | Free |
 | Quote cards and archive images | Claude alone, searching the web for verified sources and free-license images | Free |
 | Clips of people speaking | Claude alone with `yt-dlp` (asks before downloading) | Free |
 | **Generating original background music** | **Needs a music-generation service** connected to Claude through an API or an MCP tool (for example ElevenLabs Music, Suno, or a tool catalog that includes one) | Paid per track |
@@ -79,17 +81,17 @@ Use the words the creator actually says. Ask them once and write the list in the
    - Remove pauses only where the audio is really silent: energy below -36 dB for at least 0.55 s, leaving 0.18 s of air on each side. Never cut using Whisper's word times: they can be 0.7 s early and chop words.
    - Every idea needs its context. If a sentence says "older", what came before must say older than what. Don't cut the setup of a line you keep.
    - **The opening.** The first sentence should tell something that happened (who did what, and the twist: "Someone edited its memory. It changed it back."), not state an opinion. If the recording opens with a claim and a better opening exists later in the creator's own words, propose moving it up. Never write a new one for them.
-   - Start the video, and every join, 0.1 s before the voice really starts. `scripts/voice_onset.py` measures it (RMS every 50 ms, first value above -40 dB). Otherwise viewers see the mouth move with no sound.
+   - Start the video, and every join, 0.1 s before the voice really starts. `~/.short-video-editor/tools/voice_onset.py` measures it (RMS every 50 ms, first value above -40 dB). Otherwise viewers see the mouth move with no sound.
    - When a sentence starts twice ("and build… and build"), keep the second start. Check false starts by ear even when Whisper hides them.
    - Re-transcribe the cut to confirm there are no repeated or chopped words.
    - Normalize the voice in the cut (`loudnorm=I=-16`) before any mixing; most home mics record low.
 3. **Deliver to `package/`, everything separate**, so the creator can still change things in their editor:
    - `cut-no-inserts-no-music.mp4`
    - `music-<name>.mp3`, trimmed to length, with fades. Never mixed into the voice.
-   - `subtitles.srt`: at most 2 lines of about 18 characters (34 per block). Never edge to edge: Instagram crops the sides. Names and acronyms corrected. `scripts/make_subs.py` turns it into a styled `.ass` file.
+   - `subtitles.srt`: at most 2 lines of about 18 characters (34 per block). Never edge to edge: Instagram crops the sides. Names and acronyms corrected. `~/.short-video-editor/tools/make_subs.py` turns it into a styled `.ass` file.
    - **Any language.** Subtitles go in the language spoken (Whisper detects it; pass the language when it guesses wrong, and check names by ear). If the creator wants another language too, translate the `.srt` keeping the same timings and line limits, and deliver one file per language (`subtitles-en.srt`, `subtitles-es.srt`). Translate faithfully, without adding ideas. Pick a font that has every character of that language (accents, ñ, non-Latin scripts) and check one frame per language.
    - `map.md`: minute in the raw file, minute in the cut, the sentence, and the suggested insert. Flag doubtful joins with ⚠️.
-4. **Inserts in `inserts/`.** Never a small picture floating over the speaker's face: it looks raw. Each insert has a mode, and `scripts/place_inserts.py` places it at the right second from `inserts.json`:
+4. **Inserts in `inserts/`.** Never a small picture floating over the speaker's face: it looks raw. Each insert has a mode, and `~/.short-video-editor/tools/place_inserts.py` places it at the right second from `inserts.json`:
    - `full` (both styles): hard cut to the image or clip filling the frame. Photos, paintings, archive footage. A clip with sound lowers the speaker's voice while it plays.
    - `card` (Modern Editorial): a document or screenshot slides up from the bottom with rounded corners and a shadow, the face still visible above.
    - `tv` (Vintage News Channel): a news panel in the lower half with a header, showing a quote typed in monospace with its source, or an image. Grey flash when it comes on.
@@ -107,15 +109,15 @@ Use the words the creator actually says. Ask them once and write the list in the
 5. **Background music.**
    - **Choose:** ask whether the creator has a track or wants one made. Keep the same mood across a series if they have one.
    - **Generate (needs a music service, see the table above):** write a short brief: instrumental, no vocals, genre and mood, tempo (around 90–110 BPM for talk), length = video length + 5 s, no sudden drops or builds that compete with the voice. Make 2 options and let the creator pick by listening to the 10-second preview.
-   - **Level by measuring, never by ear alone:** `scripts/mix_music.py` measures voice and music and sets the music 14 LU under the voice (use 16–18 for fast, dense talk), loops or trims it, fades it in and out, and normalizes the mix to -14 LUFS. Deliver the leveled music as its own file too.
+   - **Level by measuring, never by ear alone:** `~/.short-video-editor/tools/mix_music.py` measures voice and music and sets the music 14 LU under the voice (use 16–18 for fast, dense talk), loops or trims it, fades it in and out, and normalizes the mix to -14 LUFS. Deliver the leveled music as its own file too.
    - Even level the whole video, no ducking, unless the style says otherwise.
 6. **Take one thing out.** Before the preview, go through the plan and remove one effect per crowded moment: one effect at a time, and clean talking stretches in between. Viewers stay for the person, not the effects.
 7. **Preview 10 seconds first, always.** Before rendering the whole video, render about 10 seconds with the style applied: a stretch that has the speaker, at least one insert and a subtitle. Show a few frames (or the clip) and wait for the creator's OK. Only then render everything. A full render takes minutes and a wrong look is found in seconds; this applies to every video, not only new styles.
 8. **Apply the style to the whole video** with its script and settings (see the style file).
-9. **QA the export before publishing** (`scripts/qa_check.py` does the measuring and writes `qa/qa.md` with a contact sheet):
+9. **QA the export before publishing** (`~/.short-video-editor/tools/qa_check.py` does the measuring and writes `qa/qa.md` with a contact sheet):
    - Transcribe the final file end to end, and check the music never covers a word.
    - Grab a frame every 4 seconds and look at them.
-   - Final loudness -14 LUFS (`scripts/mix_music.py` normalizes in two passes, copying the video without re-encoding).
+   - Final loudness -14 LUFS (`~/.short-video-editor/tools/mix_music.py` normalizes in two passes, copying the video without re-encoding).
    - Measure the leading silence of the final file (under 0.15 s) and look at the first frames.
    - Tell the creator what you checked and what you didn't.
 10. **Clips for X (optional):** each clip must start and end an idea, not just a sentence. Rough length: 30 s clips for a 2–3 minute video, 1 minute clips for 4+ minutes. Check each clip by hand.
