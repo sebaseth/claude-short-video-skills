@@ -2,7 +2,9 @@
 
 **Record yourself talking to camera. Claude turns the raw take into a finished vertical short, ready for Instagram Reels, TikTok, YouTube Shorts or X.**
 
-This is a [Claude Code](https://claude.com/claude-code) plugin that works as a video editor you talk to. You hand it the raw recording; it picks the good takes, cuts the silences, adds subtitles, music, images and graphics, applies a visual style, and checks the export before you publish. You only record, review and approve.
+This is a [Claude Code](https://claude.com/claude-code) plugin that works as a video editor you talk to. You hand it the raw recording; it picks the good takes, cuts the silences, adds subtitles, music, images and graphics, highlights your key phrases in big letters on screen as you say them, applies a visual template, and checks the export before you publish. You only record, review and approve.
+
+It comes with **two ready-made templates**, Modern Editorial and Vintage News Channel, and **you can create your own**: show Claude a few videos you like and it builds a template from them for your footage.
 
 I built it for my own shorts and use it every week. Its rules come from real videos and the corrections I made to them.
 
