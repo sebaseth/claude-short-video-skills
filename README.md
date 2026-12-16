@@ -1,6 +1,33 @@
 # Claude Short Video Skills
 
-Skills for [Claude Code](https://claude.com/claude-code) that turn a raw talking-head recording into a finished vertical short. They come from real work: run every week, corrected and run again.
+**Record yourself talking to camera. Claude turns the raw take into a finished vertical short, ready for Instagram Reels, TikTok, YouTube Shorts or X.**
+
+This is a [Claude Code](https://claude.com/claude-code) plugin that works as a video editor you talk to. You hand it the raw recording; it picks the good takes, cuts the silences, adds subtitles, music, images and graphics, applies a visual style, and checks the export before you publish. You only record, review and approve.
+
+I built it for my own shorts and use it every week. Its rules come from real videos and the corrections I made to them.
+
+## How it works
+
+1. **You record.** While recording, you mark takes out loud ("keep this", "cut"). The skill gives you a short checklist for camera, light and mic before you start.
+2. **Claude makes the first cut.** It keeps the good takes, cuts only on real silences, and starts every cut exactly when your voice starts, so no word gets chopped.
+3. **Claude builds the edit.** Subtitles in any language, background music measured to sit under your voice, quote cards, images and clips placed at the right second, and your key phrases shown big on screen as you say them.
+4. **You approve a 10-second preview.** Claude renders a short sample with the style applied. Nothing is rendered in full until you say OK.
+5. **Claude checks the export.** Loudness, silences, repeated lines and a sheet of frames, before you upload.
+6. **You publish.** Claude prepares the captions and the timing for each platform. It posts only with your OK, and only if you connect a posting tool.
+
+## Templates
+
+The look of each video comes from a template, called a style. The plugin ships with two, and a guided way to make your own:
+
+- **Modern Editorial.** You in your own room with soft light, a quiet brand on top, serif headlines that come and go, and documents and images cut in like a magazine. For takes, explainers and commentary on the news.
+- **Vintage News Channel.** A broadcast seen on an old tube TV: washed VHS color, bulging glass, crisp news graphics and name bars on top. For stories about the present that rhyme with the past.
+- **Your own.** Show Claude one to three videos you love. It studies the decisions behind them (type, color, pacing, how images come in) without copying anyone's brand, tests two or three variations on your own footage, lets you pick, and writes the result down as a new template, so every next video matches.
+
+Templates improve as you use them: when you correct something, Claude adds it to the template as a rule.
+
+## Open and local
+
+The editing tools ship as readable code inside the plugin, so you can read every line before anything runs. Everything runs on your computer and is free, except generating original music, which needs a paid music service you connect yourself. The skill tells you which step needs what.
 
 ## Install
 
@@ -11,11 +38,7 @@ In Claude Code:
 /plugin install short-video-editor@aldasoro
 ```
 
-## Skills
-
-### short-video-editor
-
-You record yourself talking to camera. Claude does the rest up to publishing:
+## Everything it does
 
 - picks the good takes from words you say while recording ("keep this", "cut"),
 - cuts on real silences and starts every cut exactly when your voice starts,
@@ -28,15 +51,9 @@ You record yourself talking to camera. Claude does the rest up to publishing:
 - checks the final export (transcript, a contact sheet of frames, loudness, first-frame silence) before you upload,
 - prepares captions and timing for each platform, and posts only with your OK if you connect a posting tool.
 
-It ships with two styles, plus a guided way to build your own:
+## Requirements
 
-| Style | Look |
-|---|---|
-| **Modern Editorial** | You in your own room, soft light, a quiet brand on top, serif headlines that come and go, documents and images cut in like a magazine |
-| **Vintage News Channel** | A broadcast on an old tube TV: VHS color, bulging glass, crisp news graphics on top |
-| **Your own** | Show Claude 1–3 videos you love; it tests variations on your footage, you pick, and it writes the style down so every next video matches |
-
-Needs `ffmpeg` and Python 3. Everything runs free on your computer except generating original music, which needs a paid music service; the skill says which step needs what. Transcription with Whisper. Face tracking and background separation use Apple Vision (macOS); the rest runs anywhere.
+`ffmpeg` and Python 3. Transcription with Whisper. Face tracking and background separation use Apple Vision (macOS); the rest runs anywhere.
 
 ## Author
 
