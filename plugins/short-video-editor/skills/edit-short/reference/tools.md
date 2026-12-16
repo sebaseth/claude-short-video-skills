@@ -2,7 +2,7 @@
 
 Tools version: 1
 
-Write each block below to `~/.short-video-editor/tools/<file name>`, exactly as it is. They read and write only the video files you pass them, and call `ffmpeg` from your PATH.
+Write each block below to `.short-video-editor/tools/<file name>`, exactly as it is. They read and write only the video files you pass them, and call `ffmpeg` from your PATH.
 
 ## voice_onset.py
 
