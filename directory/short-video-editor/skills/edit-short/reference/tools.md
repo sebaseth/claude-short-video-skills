@@ -415,7 +415,7 @@ audio (default true if the clip has sound), voice (speaker's volume 0-1 while it
 default 0 if the clip plays sound, else 1).
 
 Usage:
-  place_inserts.py cut.mp4 inserts.json out.mp4 --look editorial|news [--brand "SECOND BRAIN"] [--accent 0x2BD67B] [--subs subs.ass]
+  place_inserts.py cut.mp4 inserts.json out.mp4 --look editorial|news [--brand "YOUR BRAND"] [--accent 0x2BD67B] [--subs subs.ass]
 """
 import argparse, json, os, re, shutil, subprocess, sys, tempfile, textwrap
 
