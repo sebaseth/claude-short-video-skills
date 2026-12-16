@@ -1,6 +1,6 @@
-# Claude skills
+# Claude Short Video Skills
 
-Skills for [Claude Code](https://claude.com/claude-code) that I use every week to make content with agents. Each one comes from real work: it has been run, corrected and run again.
+Skills for [Claude Code](https://claude.com/claude-code) that turn a raw talking-head recording into a finished vertical short. They come from real work: run every week, corrected and run again.
 
 ## Install
 
