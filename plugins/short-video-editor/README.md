@@ -1,6 +1,6 @@
 # Short video editor
 
-The editing tools ship as readable code inside `skills/edit-short/reference/tools.md`, so you can read every line before anything runs. Claude writes them to `.short-video-editor/tools/` on your computer the first time you use the skill.
+The editing tools ship as readable code inside `skills/edit-short/reference/tools.md`, so you can read every line before anything runs. Claude writes them to `.short-video-editor/tools/` inside your project folder the first time you use the skill.
 
 Install from GitHub:
 
