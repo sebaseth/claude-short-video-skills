@@ -38,6 +38,10 @@ It ships with two styles, plus a guided way to build your own:
 
 Needs `ffmpeg` and Python 3. Everything runs free on your computer except generating original music, which needs a paid music service; the skill says which step needs what. Transcription with Whisper. Face tracking and background separation use Apple Vision (macOS); the rest runs anywhere.
 
+## Author
+
+Made by Sebastián Aldasoro. Follow along on X: [@Saldasoro](https://x.com/Saldasoro). Essays at [lab.aldasoro.xyz](https://lab.aldasoro.xyz).
+
 ## License
 
 MIT

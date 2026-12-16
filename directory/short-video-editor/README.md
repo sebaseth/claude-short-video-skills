@@ -7,3 +7,5 @@ Install the full edition from GitHub:
 ```
 /plugin install short-video-editor --marketplace sebaseth/claude-short-video-skills
 ```
+
+Made by Sebastián Aldasoro · X: [@Saldasoro](https://x.com/Saldasoro) · [lab.aldasoro.xyz](https://lab.aldasoro.xyz)
