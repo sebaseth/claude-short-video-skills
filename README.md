@@ -7,7 +7,7 @@ Skills for [Claude Code](https://claude.com/claude-code) that I use every week t
 In Claude Code:
 
 ```
-/plugin marketplace add sebaseth/claude-skills
+/plugin marketplace add sebaseth/claude-short-video-skills
 /plugin install short-video-editor@aldasoro
 ```
 
