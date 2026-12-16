@@ -22,7 +22,13 @@ I built it for my own shorts and use it every week. Its rules come from real vid
 The look of each video comes from a template, called a style. The plugin ships with two, and a guided way to make your own:
 
 - **Modern Editorial.** You in your own room with soft light, a quiet brand on top, serif headlines that come and go, and documents and images cut in like a magazine. For takes, explainers and commentary on the news.
+
+  ![Modern Editorial: name card, serif headline, a document sliding up, a full-screen quote](docs/modern-editorial.jpg)
+
 - **Vintage News Channel.** A broadcast seen on an old tube TV: washed VHS color, bulging glass, crisp news graphics and name bars on top. For stories about the present that rhyme with the past.
+
+  ![Vintage News Channel: breaking-news bar, a quote on the TV panel, a key phrase, an opinion bar](docs/vintage-news-channel.jpg)
+
 - **Your own.** Show Claude one to three videos you love. It studies the decisions behind them (type, color, pacing, how images come in) without copying anyone's brand, tests two or three variations on your own footage, lets you pick, and writes the result down as a new template, so every next video matches.
 
 Templates improve as you use them: when you correct something, Claude adds it to the template as a rule.
