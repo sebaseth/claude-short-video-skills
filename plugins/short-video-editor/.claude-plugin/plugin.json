@@ -1,6 +1,6 @@
 {
   "name": "short-video-editor",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "From a raw talking-head recording to an edit-ready vertical short: voice-tight cuts, three visual styles (Modern Editorial, Vintage News Channel, or your own), a 10-second preview before every render, subtitles in any language, music under the voice and pre-publish QA.",
   "author": {
     "name": "Sebastián Aldasoro",

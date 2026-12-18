@@ -113,13 +113,15 @@ Use the words the creator actually says. Ask them once and write the list in the
    - Even level the whole video, no ducking, unless the style says otherwise.
 6. **Take one thing out.** Before the preview, go through the plan and remove one effect per crowded moment: one effect at a time, and clean talking stretches in between. Viewers stay for the person, not the effects.
 7. **Preview 10 seconds first, always.** Before rendering the whole video, render about 10 seconds with the style applied: a stretch that has the speaker, at least one insert and a subtitle. Show a few frames (or the clip) and wait for the creator's OK. Only then render everything. A full render takes minutes and a wrong look is found in seconds; this applies to every video, not only new styles. **After sending the preview, stop and end your turn.** Start the full render only when the creator answers with a new, explicit OK ("go", "render it"). An earlier OK, or an approval of a previous preview of the same video that has changed since, does not count. A full render costs minutes and a real share of the creator's plan usage; never spend it on a look they haven't approved.
-8. **Apply the style to the whole video** with its script and settings (see the style file).
+8. **Check the plan, then render the whole video** with the style's script and settings (see the style file). Before rendering, check the edit plan without the video: every spoken word has a subtitle on screen or a key phrase that says it (never both, never two subtitles on top of each other), with extra care on stretches where an insert or card covers burned-in captions; key phrases are centered and don't cover the speaker's eyes or mouth. If anything serious fails, fix the plan first: a render spent on a broken plan is wasted.
 9. **QA the export before publishing** (`.short-video-editor/tools/qa_check.py` does the measuring and writes `qa/qa.md` with a contact sheet):
    - Transcribe the final file end to end, and check the music never covers a word.
    - Grab a frame every 4 seconds and look at them.
    - Final loudness -14 LUFS (`.short-video-editor/tools/mix_music.py` normalizes in two passes, copying the video without re-encoding).
    - Measure the leading silence of the final file (under 0.15 s) and look at the first frames.
-   - Tell the creator what you checked and what you didn't.
+   - Look for stray frames at every cut: a single frame of something else between two matching ones reads as a glitch.
+   - **Independent visual review.** Spawn a fresh agent with none of the editing context. Give it the contact sheets (one frame per second, timestamp printed), the transcript, the edit plan and `reference/reviewer-checklist.md`, but not your own conclusions. Its job is to find problems, not to confirm the edit. Fix what it marks as serious and run QA again.
+   - No video reaches the creator while any check has a serious problem open. When you send it, say in one line what each check found, and what you didn't check.
 10. **Clips for X (optional):** each clip must start and end an idea, not just a sentence. Rough length: 30 s clips for a 2–3 minute video, 1 minute clips for 4+ minutes. Check each clip by hand.
 11. **Publish (only with the creator's OK).** Prepare the caption for each platform, the cover frame and a suggested time based on when their followers are active. If a posting tool is connected, schedule it and check each post went live; if one fails, say so and let the creator upload it by hand. Without a tool, hand over file, caption and time.
 
